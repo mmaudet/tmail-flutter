@@ -53,6 +53,35 @@ extension KeyWordIdentifierExtension on KeyWordIdentifier {
     '#646580', // slate
   ];
 
+  /// Human-readable display names for JMAP RFC 8621 system keywords.
+  ///
+  /// These names are used when synthesising [Label] objects for system
+  /// keywords that surface in UI contexts outside their dedicated UI treatment
+  /// (e.g. in the label settings page or the add-label modal).
+  ///
+  /// Note: `$important` is intentionally included here even though it is NOT
+  /// in [systemKeywords] (it remains treated as an orphan chip). This gives it
+  /// a clean display name when shown in settings or search.
+  static const Map<String, String> systemKeywordDisplayNames = {
+    r'$flagged': 'Starred',
+    r'$junk': 'Spam',
+    r'$important': 'Important',
+    r'$phishing': 'Phishing',
+    r'$answered': 'Answered',
+    r'$forwarded': 'Forwarded',
+    r'$draft': 'Draft',
+    r'$seen': 'Read',
+    r'$notjunk': 'Not spam',
+  };
+
+  /// Returns the human-readable display name for a keyword string.
+  ///
+  /// Falls back to [keyword] itself when no entry is found in
+  /// [systemKeywordDisplayNames] (e.g. for custom orphan keywords like
+  /// `newsletter` or `github`).
+  static String displayNameForKeyword(String keyword) =>
+      systemKeywordDisplayNames[keyword] ?? keyword;
+
   /// Deterministic hex color for an unregistered / orphan JMAP keyword
   /// rendered as a label chip. Same keyword string always maps to the
   /// same color across sessions and devices — no server round-trip, no

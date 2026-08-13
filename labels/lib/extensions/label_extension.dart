@@ -5,6 +5,7 @@ import 'package:jmap_dart_client/jmap/core/id.dart';
 import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:labels/model/hex_color.dart';
 import 'package:labels/model/label.dart';
+import 'package:labels/model/label_origin.dart';
 
 extension LabelExtension on Label {
   static const String moreLabelId = 'more-btn';
@@ -38,6 +39,7 @@ extension LabelExtension on Label {
     HexColor? color,
     String? description,
     bool? readOnly,
+    LabelOrigin? origin,
   }) {
     return Label(
       id: id ?? this.id,
@@ -46,12 +48,13 @@ extension LabelExtension on Label {
       color: color ?? this.color,
       description: description ?? this.description,
       readOnly: readOnly ?? this.readOnly,
+      origin: origin ?? this.origin,
     );
   }
 
   int compareAlphabetically(Label otherLabel) {
-    return safeDisplayName
-        .toLowerCase()
-        .compareTo(otherLabel.safeDisplayName.toLowerCase());
+    return safeDisplayName.toLowerCase().compareTo(
+      otherLabel.safeDisplayName.toLowerCase(),
+    );
   }
 }
